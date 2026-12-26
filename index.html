@@ -1,0 +1,60 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>FrogMatch · 奶蛙分身</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:24px;max-width:1100px;background:radial-gradient(ellipse at top right,#daf3ba,transparent 48%),#f6f7ee;color:#153c31;font:16px/1.6 system-ui}header,footer,.line{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #ccd7c9;padding-bottom:18px}b{font-size:24px;letter-spacing:-1px}h1{font-size:clamp(32px,5vw,58px);letter-spacing:-2px;margin:30px 0 4px}p,small{color:#526c60}main{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:26px 0}section{box-shadow:0 12px 38px #2944320b;padding:22px;border:1px solid #dce5d9;background:white;border-radius:26px;min-width:0}button,select,.save{cursor:pointer;border:0;padding:12px 18px;border-radius:24px;font:bold 15px system-ui;background:#e6f2e3;color:#153c31;text-decoration:none}button:hover,.save:hover{background:#cbf88e}#go{background:#164f3a;color:white;width:100%;margin-top:15px}#go:disabled{opacity:.5}#drop,#out{min-height:285px;border-radius:18px;display:grid;place-items:center;text-align:center;background:#eff6ed;margin:15px 0;overflow:hidden}#drop{border:2px dashed #b2c9ae;cursor:pointer}img,canvas,video{max-width:100%;max-height:340px;object-fit:contain}#out{background:#fff7da;padding:12px}#out img{max-height:235px;border-radius:16px}#more{display:flex;gap:12px}#more img{width:72px;height:72px;cursor:pointer;background:#fff;border-radius:14px}footer{font-size:13px}a{color:inherit}@media(max-width:730px){main{grid-template-columns:1fr}body{padding:15px}}
+
+body{background:radial-gradient(#e3e7dc 1px,transparent 1px) 0 0/20px 20px,#f8f9f2;color:#16382e;font-family:system-ui,"Microsoft Yahei",sans-serif}
+header{padding:2px 0 18px}header i{background:#b8f277;border-radius:50%;display:inline-block;font:900 15px/36px system-ui;width:41px;text-align:center;letter-spacing:0;transform:rotate(-9deg)}
+header span{font-size:13px;background:white;border:1px solid #dae3d9;padding:6px 14px;border-radius:24px}em{display:inline-block;width:8px;height:8px;border-radius:50%;background:#65b65a;margin-right:5px}
+h1{font-weight:900;line-height:1.28;margin:32px 0 10px}h1 span{background:linear-gradient(transparent 68%,#d0f48e 68%);padding:0 3px}
+section{border-radius:28px;box-shadow:0 9px 22px #25452c09,0 3px #e3eadf;padding:24px}
+strong{font-size:18px}u{text-decoration:none;font:700 13px monospace;background:#d8f7aa;padding:6px 9px;border-radius:10px;margin-right:4px}section+section u{background:#ffe39a}
+label{font-size:14px}input{accent-color:#246348}
+#out,#drop{min-height:300px;margin:20px 0 16px}#out{background:radial-gradient(ellipse,#fffbed,#fff1c8);gap:9px;padding:20px}
+#drop{background:radial-gradient(ellipse,#f9fff6,#edf5ea);border-color:#b9d1bc}#drop:hover{border-color:#4a8c65}
+.stack{display:flex;justify-content:center;margin:14px 0 30px;isolation:isolate}
+.stack img{width:clamp(68px,9vw,112px);aspect-ratio:1;object-fit:cover;border:6px solid white;background:white;border-radius:21px;box-shadow:0 7px 18px #80521626}
+.stack img:first-child{transform:rotate(-15deg) translate(12px,9px)}.stack img:nth-child(2){z-index:2;transform:translateY(-7px)}.stack img:last-child{transform:rotate(15deg) translate(-12px,9px)}
+#out b{font-size:20px}#out>img{max-height:222px;border:5px solid white;box-shadow:0 5px 20px #885f221a}
+button,select,.save{transition:.18s;font-size:14px}button:hover,.save:hover{transform:translateY(-2px)}#go{padding:16px;font-size:16px}#go:disabled{opacity:1;background:#dce6db;color:#567060}#more{justify-content:center}#more img{padding:3px;border:1px solid #ddd}#msg{font-size:14px;margin:16px 0 0;line-height:1.8}footer{color:#647667}
+@media(max-width:900px){body{padding:16px}section{padding:16px}button,select{padding:11px;font-size:13px}#drop,#out{min-height:240px}}@media(max-width:500px){header span{font-size:11px;padding:4px 8px}header b{font-size:20px}h1{font-size:clamp(24px,7.3vw,32px)}body{font-size:14px}#mode{flex:1;max-width:100%}}
+#metrics{margin:16px 0 8px;padding:14px 16px;background:#f2f7ed;border-radius:16px;font-size:13px;line-height:1.9;white-space:pre-line}#metrics::first-line{font-weight:700;color:#205934}#mode{max-width:155px}#cycle{display:block}#cycle[hidden]{display:none}</style>
+<header><b><i>●‿●</i> FrogMatch</b><span><em></em> 姿势匹配实验室</span></header>
+<h1>今天，你是<span>哪只奶蛙</span>？</h1>举起双手，或托着下巴试试。让肩膀和手腕都出现在画面里。
+<main><section><div class=line><strong><u>01</u> 你的照片</strong><label><input type=checkbox checked id=show>显示骨骼</label></div>
+<input hidden type=file accept="image/*" id=pick>
+<div id=drop><div id=hint><strong style="display:inline-block;padding:6px 22px;background:#cef390;border-radius:20px;margin-bottom:16px">↑　选择照片</strong><br>或拖入照片<br><small>JPG / PNG · 最大 10 MB</small></div><canvas hidden id=cv></canvas><video hidden playsinline muted autoplay id=vid></video></div>
+<div class=line><button id=choose>上传照片</button><button id=cam>打开相机</button><select id=mode><option value=coco>双塔融合</option><option value=direct selected>多图精排</option><option value=smart>动作优先</option><option value=paired>配对网络（实验）</option><option value=fusion>训练版（实验）</option><option value=base>基础融合</option><option value=pose>仅骨骼</option><option value=visual>仅视觉</option></select></div>
+<button disabled id=go>寻找我的奶蛙 →</button></section>
+<section><strong><u>02</u> 奶蛙分身</strong><div id=out><div><div class="stack"><img src="/frog/52"><img src="/frog/1"><img src="/frog/129"></div><b>等你摆好姿势</b><br><small>匹配后点击缩略图切换结果</small></div></div><div id=more></div><button id=cycle hidden style="margin:14px auto 0">换一组</button><div id=metrics hidden></div><p id=msg aria-live=polite>多人照片选择画面中最大的人物。试试抱胸、举手、托腮或张开双臂。</p></section></main>
+<footer>匹配分用于排序，不代表概率。照片仅用于本次推理，服务不保存原图。<a href="https://nai-hub.com/">素材来自奶-hub ↗</a></footer>
+<script>
+let file,im,pts=[],stream,ctx=cv.getContext('2d')
+function draw(){if(!im)return;cv.width=im.width;cv.height=im.height;ctx.drawImage(im,0,0);if(!show.checked||!pts.length)return
+ctx.lineWidth=cv.width/160;ctx.strokeStyle='#0cf5ba';ctx.lineCap='round'
+for(let [a,b] of [[5,6],[5,7],[7,9],[6,8],[8,10],[5,11],[6,12],[11,12],[11,13],[13,15],[12,14],[14,16]]){
+let [x,y,c]=pts[a],[u,v,w]=pts[b];if(Math.min(c,w)<.35)continue;ctx.beginPath();ctx.moveTo(x*cv.width,y*cv.height);ctx.lineTo(u*cv.width,v*cv.height);ctx.stroke()}
+for(let [x,y,c] of pts)if(c>.35){ctx.fillStyle='#ffdc54';ctx.beginPath();ctx.arc(x*cv.width,y*cv.height,cv.width/105,0,7);ctx.fill()}}
+show.onchange=draw
+function stop(){stream?.getTracks().forEach(t=>t.stop());stream=null;cam.textContent='打开相机';vid.hidden=true}
+async function load(f){if(!f)return;stop();file=null;im=null;pts=[];cv.hidden=go.disabled=true;hint.hidden=false;out.textContent="等待照片";metrics.hidden=true;cycle.hidden=true;more.replaceChildren();if(f.size>10485760)return msg.textContent='超过 10 MB，请重新选择';try{im=await createImageBitmap(f)}catch{return msg.textContent='无法读取图片'}file=f;pts=[];hint.hidden=true;cv.hidden=false;draw();go.disabled=false;metrics.hidden=true;cycle.hidden=true;more.replaceChildren();out.textContent='准备好了';msg.textContent='点击寻找我的奶蛙'}
+choose.onclick=drop.onclick=()=>{if(!stream)pick.click()};pick.onchange=()=>load(pick.files[0]);drop.ondragover=e=>e.preventDefault();drop.ondrop=e=>{e.preventDefault();load(e.dataTransfer.files[0])}
+cam.onclick=async()=>{if(stream){if(!vid.videoWidth)return;cv.width=vid.videoWidth;cv.height=vid.videoHeight;ctx.drawImage(vid,0,0);cv.toBlob(load,'image/jpeg',.93);return}
+try{stream=await navigator.mediaDevices.getUserMedia({video:true});vid.srcObject=stream;vid.hidden=false;hint.hidden=cv.hidden=go.disabled=true;cam.textContent='拍照'}catch{msg.textContent='请通过 localhost 或 HTTPS 访问，允许使用摄像头，或改用上传。'}}
+window.onpagehide=stop
+function selectFrog(r){let img=new Image(),a=document.createElement('a'),t=document.createElement('strong');img.src='/frog/'+r.id;t.textContent=r.title+(r.score==null?"":" · 匹配分 "+r.score);let reason=document.createElement("small");reason.textContent="奶蛙动作 · "+r.tags.join(" ");a.href=img.src;a.download='frog-'+r.id+'.jpg';a.className='save';a.textContent='保存奶蛙';out.replaceChildren(img,t,reason,a);for(let el of more.children)el.style.outline=el.src===img.src?"3px solid #649e48":"none"}
+go.onclick=async()=>{let f=new FormData();f.append('file',file,'photo.jpg');go.disabled=choose.disabled=cam.disabled=mode.disabled=true;drop.style.pointerEvents="none";pts=[];draw();metrics.hidden=true;cycle.hidden=true;more.replaceChildren();out.textContent='正在比对手势和身体姿态…';msg.textContent=''
+try{let d=await (await fetch('/match?mode='+mode.value,{method:'POST',body:f})).json();if(d.detail)throw Error(d.detail);pts=d.points;draw();msg.textContent=(d.approx?'相近姿势 · ':'')+'检测到 '+d.people+' 人 · 动作 '+(d.action||'未采用')+' · 视觉 '+(d.tags.join('、')||(d.full?'未采用':'模型准备中'))
+const m=d.analysis
+if(m?.visible){
+ const angles=pair=>pair.map(a=>a==null?'未见':a+'°').join(' / ')
+ metrics.hidden=false
+ metrics.textContent=[...(m.dual?["双塔融合 · "+m.dual]:[]),m.compared?'真人与 '+m.compared+' 张候选对照 · '+m.passes+' 轮视觉比较':mode.value==='paired'?'配对网络 · 实验模式':'动作检索 · 未获得有效视觉排序','可见关键点 '+m.visible+'/17　表情线索 '+m.mood,'左右肘角 '+angles(m.elbows)+'　左右膝角 '+angles(m.knees)].join('\n')
+}else if(m?.fallback){metrics.hidden=false;metrics.textContent='多图比较未完成，本次使用动作优先结果。'}
+if(!d.results.length){out.textContent='暂无相近动作，试试其他姿势';return}
+const all=[...d.results,...(d.alternatives||[])];let page=0;
+function renderPage(){more.replaceChildren();let chunk=all.slice(page*3,page*3+3);for(let r of chunk){let i=new Image();i.src='/frog/'+r.id;i.alt=r.title;i.onclick=()=>selectFrog(r);more.append(i)}selectFrog(chunk[0]);cycle.hidden=all.length<=3;cycle.textContent='换一组 · '+(page+1)+' / '+Math.ceil(all.length/3)}
+cycle.onclick=()=>{page=(page+1)%Math.ceil(all.length/3);renderPage()};renderPage()}catch(e){out.textContent='请重新尝试';msg.textContent=e.message}finally{go.disabled=choose.disabled=cam.disabled=mode.disabled=false;drop.style.pointerEvents="auto"}}
+</script></html>
+
+
+
