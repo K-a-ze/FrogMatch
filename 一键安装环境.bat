@@ -14,8 +14,11 @@ powershell.exe -NoProfile -Command "$ErrorActionPreference='Stop'; if (([BitConv
 if exist .venv\Scripts\python.exe goto deps
 .tools\uv.exe venv --python 3.12 .venv || goto fail
 :deps
+set HF_HUB_DISABLE_XET=1
+set HF_HUB_DOWNLOAD_TIMEOUT=180
 .tools\uv.exe pip install --python .venv\Scripts\python.exe --index https://download.pytorch.org/whl/cu128 torch==2.8.0+cu128 torchvision==0.23.0+cu128 || goto fail
 .tools\uv.exe pip install --python .venv\Scripts\python.exe -r requirements-win.txt || goto fail
+.venv\Scripts\python.exe -X utf8 setup_models.py || goto fail
 .venv\Scripts\python.exe -X utf8 launch.py --check || goto fail
 echo Installation OK
 pause

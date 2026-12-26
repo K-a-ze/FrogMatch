@@ -4,10 +4,18 @@
 
 ## Windows 本地运行
 
-1. 准备 64 位 Windows、NVIDIA 显卡及兼容 CUDA 12.8 的驱动。8 GB 显存是适配目标，尚未完成该配置上的端到端测试。
-2. 在项目根目录放置两个预训练模型目录。可从原始 Windows 交付包的 FrogMatch 目录复制 qwen 和 gte，或分别从 [Qwen2.5-VL-3B-Instruct](https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct) 和 [gte-small-zh](https://huggingface.co/thenlper/gte-small-zh) 获取完整文件。保留分词器和配置，检查 gte/pytorch_model.bin 与 qwen 下两片 safetensors 权重是否存在。直接下载的替代文件尚未做兼容性测试。
-3. 双击“一键安装环境.bat”，联网安装 Python 3.12 环境和依赖。安装完成后双击“一键启动项目.bat”，保留终端窗口。浏览器会打开本机服务，端口从 7860 起自动选择。
-4. 选择单人照片，尽量露出双肩与手腕。多人照片默认处理最大的人体框。按 Ctrl+C 退出。
+**[下载 Windows 项目 ZIP](https://github.com/K-a-ze/FrogMatch/archive/refs/heads/main.zip)**
+
+1. 使用 Windows 10/11 x64、NVIDIA RTX 显卡及支持 CUDA 12.8 的驱动。建议内存 16 GB 以上，磁盘预留 35 GB。8 GB 显存是适配目标，未在该配置完成全流程实测。
+2. 完整解压，进入含有 launch.py 的文件夹。建议使用短路径，如 D:/FrogMatch。不要直接从压缩包启动。
+3. 首次双击 **一键安装环境.bat**。安装程序创建独立 Python 3.12 环境，安装依赖，并从 Hugging Face 获取约 7.6 GB 预训练文件。需要访问 GitHub、PyPI、PyTorch 和 Hugging Face。下载中断可重新运行，已校验的文件会跳过。等待 Installation OK。
+4. 双击 **一键启动项目.bat**。保留终端窗口，等待浏览器打开。若没有自动打开，访问终端显示的本机网址。选择照片或拍照，确保肩膀和手腕清晰。多人照片默认处理检测框最大的人。按 Ctrl+C 停止。
+
+### 模型下载与排查
+
+- [Qwen2.5-VL-3B-Instruct](https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct) 和 [gte-small-zh](https://huggingface.co/thenlper/gte-small-zh) 的版本和校验值见 models.json。大权重不在 Git 仓库中。若已有原版交付包，可先复制 qwen 和 gte 到项目根目录，再安装。
+- 校验失败时先移走提示的文件，再重新执行安装。若未检测到 CUDA，请检查驱动和显卡。若显存不足，关闭其他占显存软件，尝试动作优先模式。
+- 安装检查覆盖文件、依赖和 CUDA 基本运算。首次启动还需要加载模型并计算图库向量。推理在本机执行。
 
 ## 代码导航
 
